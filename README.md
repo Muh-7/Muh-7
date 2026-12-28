@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Muh-7/ar-wordsearch"><img alt="AR Word Search: finds words live, with no machine learning" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/ar.svg" width="49%"></a>
-<a href="https://github.com/Muh-7/Sign_Language_Recognition"><img alt="Sign Language: recognizes signs 0 to 10 from a webcam" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/sign.svg" width="49%"></a>
-<a href="https://github.com/Muh-7/dna-mutation-analyzer"><img alt="DNA Analyzer: shows what one mutation changes" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/dna.svg" width="49%"></a>
-<a href="https://github.com/Muh-7/Traffic-Speed-Analytics"><img alt="Traffic Speed: estimates vehicle speed from video" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/traffic.svg" width="49%"></a>
+<a href="https://github.com/Muh-7/ar-wordsearch"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/ar-dark.svg"><img alt="AR Word Search: finds words live on a printed sheet" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/ar-light.svg" width="49%"></picture></a>
+<a href="https://github.com/Muh-7/Sign_Language_Recognition"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/sign-dark.svg"><img alt="Sign Language: reads signs 0 to 10 from a webcam" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/sign-light.svg" width="49%"></picture></a>
+<a href="https://github.com/Muh-7/dna-mutation-analyzer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/dna-dark.svg"><img alt="DNA Analyzer: shows what one mutation changes" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/dna-light.svg" width="49%"></picture></a>
+<a href="https://github.com/Muh-7/Traffic-Speed-Analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/traffic-dark.svg"><img alt="Traffic Speed: estimates vehicle speed from video" src="https://raw.githubusercontent.com/Muh-7/Muh-7/main/assets/traffic-light.svg" width="49%"></picture></a>
 </p>

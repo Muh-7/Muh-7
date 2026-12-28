@@ -1,6 +1,6 @@
-"""Draws the terminal card of the profile: assets/card-dark.svg and assets/card-light.svg.
+"""Draws the profile: the terminal card and the four project cards, dark and light, in assets/.
 
-Edit INFO below, then push: the GitHub Action runs this file. No packages are needed.
+Edit INFO and PROJECTS below, then push: the GitHub Action runs this file. No packages are needed.
 Lines are ("Label", "value"); a plain string is a section title; None is an empty line.
 """
 import json
@@ -40,9 +40,17 @@ INFO = [
     ("Followers", "{followers}"),
 ]
 
+# file name, title, description (at most 40 characters), tools
+PROJECTS = [
+    ("ar", "AR Word Search", "Finds words live on a printed sheet", "OpenCV, NumPy"),
+    ("sign", "Sign Language", "Reads signs 0 to 10 from a webcam", "TensorFlow, MobileNetV3"),
+    ("dna", "DNA Analyzer", "Shows what one mutation changes", "AlphaGenome, Gradio"),
+    ("traffic", "Traffic Speed", "Estimates vehicle speed from video", "YOLOv8, ByteTrack"),
+]
+
 THEMES = {
-    "dark": dict(bg="#0b0f14", edge="#26303b", text="#d7dee7", dim="#465361", label="#ffb454", value="#8fd0ff", art=["#4d5d6d", "#718394", "#9badbd", "#cbd6e0", "#ffffff"], green="#3dff8b", ink="#06120a"),
-    "light": dict(bg="#f7f8fa", edge="#d5dbe2", text="#1b222b", dim="#b3bcc6", label="#a8480a", value="#0b57b0", art=["#c3cbd4", "#929da9", "#5f6b78", "#343f4b", "#0c1218"], green="#0a8f4a", ink="#ffffff"),
+    "dark": dict(bg="#0b0f14", edge="#26303b", text="#d7dee7", soft="#a3b0bd", dim="#465361", label="#ffb454", value="#8fd0ff", art=["#4d5d6d", "#718394", "#9badbd", "#cbd6e0", "#ffffff"], green="#3dff8b", ink="#06120a"),
+    "light": dict(bg="#f7f8fa", edge="#d5dbe2", text="#1b222b", soft="#4d5965", dim="#b3bcc6", label="#a8480a", value="#0b57b0", art=["#c3cbd4", "#929da9", "#5f6b78", "#343f4b", "#0c1218"], green="#0a8f4a", ink="#ffffff"),
 }
 COLS = 58                                   # characters in one line of information
 CW, LH, FS = 8.7, 21, 14.5                  # character width, line height, font size
@@ -135,9 +143,26 @@ def card(theme, st):
     return "".join(o)
 
 
+def project(theme, title, about, tools):
+    t = THEMES[theme]
+    W, H, cw = 590, 170, 0.6                 # a monospace character is 0.6 of the font size wide
+
+    def row(s, y, size, color, weight=400):
+        if len(s) * size * cw > W - 64:
+            raise SystemExit(f"too long for a project card: {s}")
+        return (f'<text x="32" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}" '
+                f'textLength="{len(s) * size * cw:.1f}">{escape(s)}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" font-family="{FONT}">'
+            f"<title>{escape(title)}. {escape(about)}</title>"
+            f'<rect x="2" y="2" width="{W - 4}" height="{H - 12}" rx="14" fill="{t["bg"]}" stroke="{t["edge"]}" stroke-width="2"/>'
+            + row(title, 55, 30, t["text"], 700) + row(about, 93, 21.5, t["soft"]) + row(tools, 130, 19, t["value"]) + "</svg>")
+
+
 if __name__ == "__main__":
     s = stats()
     (HERE / "assets").mkdir(exist_ok=True)
     for name in THEMES:
         (HERE / f"assets/card-{name}.svg").write_text(card(name, s), encoding="utf-8")
-    print("card drawn:", s)
+        for file, *info in PROJECTS:
+            (HERE / f"assets/{file}-{name}.svg").write_text(project(name, *info), encoding="utf-8")
+    print("cards drawn:", s)
